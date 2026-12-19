@@ -5,6 +5,8 @@ add_library(sparc_dsp STATIC
     src/core/Measurements/ImpulseTailConditioning.cpp
     src/core/Measurements/RoomCorrectionTargetCurve.cpp
     src/core/Measurements/BrirVoicing.cpp
+    src/core/Measurements/BinauralMimoMetrics.cpp
+    src/core/Measurements/BinauralLowBandMimo.cpp
     src/core/Measurements/EtcEnvelope.cpp
     src/core/Spatialization/BrirPeakCorrespondence.cpp
     src/core/HeadTracking/YawCellSelector.cpp)
@@ -47,6 +49,10 @@ if(BUILD_TESTING)
     add_executable(core_test tests/core.cpp)
     target_link_libraries(core_test PRIVATE sparc_dsp)
     add_test(NAME core COMMAND core_test)
+    add_executable(binaural_lowband_mimo_test tests/binaural_lowband_mimo_test.cpp)
+    target_link_libraries(binaural_lowband_mimo_test PRIVATE sparc_dsp)
+    add_test(NAME binaural_lowband_mimo COMMAND binaural_lowband_mimo_test
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
     add_test(NAME export_curve COMMAND sparc_curve -1 0)
     set_tests_properties(export_curve PROPERTIES PASS_REGULAR_EXPRESSION "1000,0")
     add_test(NAME invalid_tilt COMMAND sparc_curve -4 0)
